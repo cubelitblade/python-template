@@ -1,0 +1,51 @@
+[project]
+name = "template"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.15"
+authors = [{ name = "cubelitblade", email = "135247075+cubelitblade@users.noreply.github.com" }]
+dependencies = []
+
+[project.scripts]
+template = "template:main"
+
+[dependency-groups]
+dev = [
+  "hypothesis>=6.170.17",
+  "license-audit>=0.16.0",
+  "pytest>=9.2.0",
+  "pytest-cov>=7.1.0",
+  "ruff>=0.17.6",
+  "rumdl>=0.3.10",
+  "tombi>=1.11.3",
+  "ty>=0.0.114",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.coverage.run]
+branch = true
+source = ["template"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+
+[tool.license-audit]
+policy = "permissive"
+fail-on-unknown = true
+
+[tool.license-audit.overrides]
+# some-package = "MIT"
+
+[tool.license-audit.ignored-packages]
+hypothesis = "MPL-2.0; development-only dependency used for property-based testing, neither modified nor redistributed."
+
+[tool.uv]
+preview-features = ["audit-command"]
+
+[tool.uv.audit]
+ignore-until-fixed = []
